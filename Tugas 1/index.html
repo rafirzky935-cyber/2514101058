@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajah Pantai Drini | Gunungkidul</title>
+  <style>
+    :root {
+      --navy: #12343b;
+      --teal: #147d78;
+      --mint: #dff3ec;
+      --sand: #f7f2e8;
+      --cream: #fffdf8;
+      --ink: #203238;
+      --muted: #65777a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #eaf8f3;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: .9rem;
+      letter-spacing: .04em;
+    }
+    header {
+      min-height: 390px;
+      padding: 85px 20px 75px;
+      color: white;
+      text-align: left;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,.23), transparent 24%),
+        linear-gradient(125deg, rgba(12,65,69,.96), rgba(20,125,120,.82) 55%, rgba(222,173,111,.72));
+    }
+    .hero-inner { max-width: 1080px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 13px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 30px;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.08;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    header p { max-width: 590px; color: #e4f4ef; font-size: 1.08rem; }
+    .hero-link {
+      display: inline-block;
+      margin-top: 25px;
+      background: #f2d49b;
+      color: var(--navy);
+      padding: 11px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 12px;
+      background: rgba(255,253,248,.96);
+      box-shadow: 0 3px 16px rgba(18,52,59,.08);
+      backdrop-filter: blur(8px);
+    }
+    nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .93rem;
+      padding: 8px 15px;
+      border-radius: 24px;
+    }
+    nav a:hover { background: var(--mint); color: var(--teal); }
+    main { max-width: 1080px; margin: auto; padding: 0 22px; }
+    section { padding: 66px 0 12px; scroll-margin-top: 75px; }
+    .section-kicker {
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .76rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .intro { max-width: 760px; color: var(--muted); }
+    .welcome {
+      background: var(--cream);
+      border-radius: 22px;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid #e8e0d1;
+      box-shadow: 0 12px 35px rgba(18,52,59,.06);
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+    .fact {
+      background: var(--mint);
+      border-radius: 15px;
+      padding: 17px;
+    }
+    .fact strong { display: block; color: var(--teal); font-size: 1.05rem; }
+    .fact span { color: #52696a; font-size: .9rem; }
+    .about {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--navy);
+      color: #edf8f4;
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .about img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 17px;
+      background: #d8e8df;
+    }
+    .about h3 { font-size: 1.45rem; margin-bottom: 8px; }
+    .about p { color: #c9ded8; margin-top: 5px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 17px;
+      background: #d8e8df;
+      border: 1px solid #e5ddce;
+    }
+    .hint { color: var(--muted); font-size: .88rem; margin-top: 12px; }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .video-card {
+      background: var(--cream);
+      border: 1px solid #e8e0d1;
+      border-radius: 19px;
+      padding: 13px;
+      box-shadow: 0 10px 25px rgba(18,52,59,.06);
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      background: #102326;
+      border-radius: 12px;
+    }
+    .video-card h3 { color: var(--navy); margin: 12px 5px 2px; }
+    .video-card p { color: var(--muted); margin: 0 5px 5px; font-size: .9rem; }
+    .contact {
+      background: #dff3ec;
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .contact a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    footer {
+      margin-top: 70px;
+      background: var(--navy);
+      color: #c9ded8;
+      text-align: center;
+      padding: 28px 18px;
+      font-size: .9rem;
+    }
+    @media (max-width: 700px) {
+      header { min-height: 340px; padding: 65px 22px; }
+      .facts { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; text-align: center; }
+      .about img { max-width: 190px; margin: auto; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery img { height: 160px; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 210px; }
+      nav a { padding: 7px 10px; font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">DESTINASI WISATA • GUNUNGKIDUL • YOGYAKARTA</div>
+
+  <header id="beranda">
+    <div class="hero-inner">
+      <span class="eyebrow">Jelajahi pesona selatan Yogyakarta</span>
+      <h1>Temukan Tenangnya Pantai Drini</h1>
+      <p>Hamparan pasir, birunya laut, dan suasana pesisir yang mengundang kamu untuk menikmati keindahan alam Gunungkidul.</p>
+      <a class="hero-link" href="#tentang-pantai">Jelajahi Pantai ↓</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang-pantai">Tentang Pantai</a>
+    <a href="#profil">Profil</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#video">Video</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <main>
+    <section id="tentang-pantai">
+      <div class="welcome">
+        <div class="section-kicker">Salam dari pesisir</div>
+        <h2>Keindahan yang patut dijelajahi</h2>
+        <p class="intro">Pantai Drini berada di Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta. Pantai ini dikenal dengan hamparan pasir, panorama laut, serta pulau kecil di kawasan pantainya. Website ini dibuat sebagai media pengenalan dan promosi wisata Pantai Drini.</p>
+        <div class="facts">
+          <div class="fact"><strong>Gunungkidul</strong><span>Lokasi wisata</span></div>
+          <div class="fact"><strong>Pantai</strong><span>Wisata alam pesisir</span></div>
+          <div class="fact"><strong>Yogyakarta</strong><span>Daerah istimewa</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="section-kicker">Pembuat website</div>
+      <h2>Tentang Saya</h2>
+      <div class="about">
+        <img src="foto-profil.jpg" alt="Foto profil Rafi Rizky">
+        <div>
+          <h3>Rafi Rizky</h3>
+          <p><strong>NPM:</strong> 2514101063</p>
+          <p>Mahasiswa Informatika, Fakultas Teknik, Universitas Majalengka.</p>
+          <p>Website ini dibuat untuk memperkenalkan pesona wisata Pantai Drini di Yogyakarta.</p>
+        </div>
+      </div>
+      <p class="hint">Ganti foto-profil.jpg dengan foto profil milikmu.</p>
+    </section>
+
+    <section id="galeri">
+      <div class="section-kicker">Momen pilihan</div>
+      <h2>Galeri Foto</h2>
+      <p class="intro">Tambahkan foto perjalanan atau dokumentasi wisata milikmu pada bagian ini.</p>
+      <div class="gallery" style="margin-top:20px">
+        <img src="foto1.jpg" alt="Dokumentasi wisata 1">
+        <img src="foto2.jpg" alt="Dokumentasi wisata 2">
+        <img src="foto3.jpg" alt="Dokumentasi wisata 3">
+        <img src="foto4.jpg" alt="Dokumentasi wisata 4">
+        <img src="foto5.jpg" alt="Dokumentasi wisata 5">
+        <img src="foto6.jpg" alt="Dokumentasi wisata 6">
+      </div>
+      <p class="hint">Simpan foto dengan nama foto1.jpg sampai foto6.jpg di folder yang sama dengan index.html.</p>
+    </section>
+
+    <section id="video">
+      <div class="section-kicker">Dokumentasi bergerak</div>
+      <h2>Video Pantai Drini</h2>
+      <p class="intro">Putar video dokumentasi berikut langsung dari halaman website.</p>
+      <div class="video-grid">
+        <article class="video-card">
+          <video controls preload="metadata"><source src="videos/video1.mp4" type="video/mp4">Browser tidak mendukung pemutaran video.</video>
+          <h3>Video Wisata 1</h3><p>Dokumentasi Pantai Drini</p>
+        </article>
+        <article class="video-card">
+          <video controls preload="metadata"><source src="videos/video2.mp4" type="video/mp4">Browser tidak mendukung pemutaran video.</video>
+          <h3>Video Wisata 2</h3><p>Dokumentasi Pantai Drini</p>
+        </article>
+        <article class="video-card">
+          <video controls preload="metadata"><source src="videos/video3.mp4" type="video/mp4">Browser tidak mendukung pemutaran video.</video>
+          <h3>Video Wisata 3</h3><p>Dokumentasi Pantai Drini</p>
+        </article>
+        <article class="video-card">
+          <video controls preload="metadata"><source src="videos/video4.mp4" type="video/mp4">Browser tidak mendukung pemutaran video.</video>
+          <h3>Video Wisata 4</h3><p>Dokumentasi Pantai Drini</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="section-kicker">Hubungi pembuat</div>
+      <h2>Kontak</h2>
+      <div class="contact">
+        <p>Email: <a href="mailto:rafirzky935@gmail.com">rafirzky935@gmail.com</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/rfrzkyy_/" target="_blank" rel="noopener">@rfrzkyy_</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Rafi Rizky — Tugas Pertemuan 3</p>
+    <p>Website Promosi Wisata Pantai Drini Yogyakarta</p>
+  </footer>
+</body>
+</html>
